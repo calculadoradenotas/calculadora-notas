@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de notas y promedio | Mejor y peor materia</title>
+<meta name="description" content="Calculadora de notas gratis para estudiantes: escribe tus materias y calificaciones y obtén al instante tu promedio simple y ponderado, tu mejor y peor materia, materias aprobadas y desviación estándar. Escalas 0-10, 0-20, 0-100 y 1-7.">
+<meta name="keywords" content="calculadora de notas, calculadora de promedio, promedio de notas, promedio ponderado, calcular promedio, notas estudiantes">
+<meta property="og:title" content="Calculadora de notas y promedio">
+<meta property="og:description" content="Calcula tu promedio, tu mejor y peor materia y cuántas aprobaste. Gratis y sin registro.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de notas","applicationCategory":"EducationalApplication","operatingSystem":"Cualquiera","inLanguage":"es","offers":{"@type":"Offer","price":"0"},"description":"Calcula el promedio simple y ponderado de tus notas, tu mejor y peor materia y las materias aprobadas."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf5,#10162c);--paper:light-dark(#ffffff,#18213f);--ink:light-dark(#1a1d2e,#eef0fa);--soft:light-dark(#5a5f78,#aab0cc);
+--line:light-dark(#dbe3f6,#2a3560);--blue:light-dark(#1d3fbf,#8ea6ff);--band:#1d3fbf;--red:light-dark(#d62f22,#ff7a6e);--hi:light-dark(#ffe14d,#e6c62a);--ok:light-dark(#1d3fbf,#8ea6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;background-image:linear-gradient(#ffffff18 1px,transparent 1px);background-size:100% 28px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1,h2{font-family:"Patrick Hand",Nunito,cursive;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:14px}
+header p{margin:6px 0 0;max-width:60ch;color:#dfe6ff}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{display:flex;flex-direction:column;font-size:14px;color:#dfe6ff;gap:4px}
+select,input{font:16px Nunito,system-ui,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 10px}
+header select,header input{border-color:#ffffff55}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+button{font:600 16px Nunito,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+button.main{background:var(--blue);color:var(--paper)}
+button:disabled{opacity:.4;cursor:default}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:880px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--paper);border-radius:14px;padding:clamp(16px,2.5vw,28px);box-shadow:0 1px 0 var(--line),0 10px 30px #1d3fbf14;
+background-image:linear-gradient(90deg,transparent 46px,var(--red) 46px,var(--red) 48px,transparent 48px),linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 100%,100% 48px;background-position:0 0,0 22px}
+.sheet>*{margin-left:48px}
+@media(max-width:520px){.sheet{background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 48px}.sheet>*{margin-left:0}}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px 78px 44px;gap:8px;align-items:center;margin-bottom:8px}
+.row.head{font-size:14px;color:var(--soft);font-weight:600;margin-bottom:4px}
+.row input{width:100%}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 64px 56px 36px;gap:6px}.x{width:36px}}
+.row input.g{font-weight:800;text-align:center}
+.row input.bad{color:var(--red);border-color:var(--red)}
+.x{padding:0;width:44px;border-color:transparent;color:var(--soft);font-size:22px;line-height:1}
+.x:hover{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.fig{border-top:3px solid var(--ink);padding-top:8px}
+.fig b{display:block;font:400 clamp(44px,7vw,72px)/1 "Patrick Hand",cursive;color:var(--blue)}
+.fig.red b{color:var(--red)}
+.fig span{font-size:15px;color:var(--soft)}
+.fig em{font-style:normal;font-weight:800;color:var(--ink)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 18px;margin:0 0 26px;padding:0}
+.chips div{border-bottom:2px dotted var(--line);padding-bottom:6px}
+.chips dt{font-size:14px;color:var(--soft)}
+.chips dd{margin:0;font-weight:800;font-size:22px}
+.bars{position:relative;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(70px,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .t{height:24px;background:var(--line);border-radius:4px;position:relative}
+.bar .f{height:100%;border-radius:4px;background:var(--blue)}
+.bar.fail .f{background:var(--red)}
+.bar .v{font-weight:800;text-align:right}
+.bar.fail .v{color:var(--red)}
+.mk{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--ink)}
+.mk.pass{border-left-color:var(--red)}
+.tag{position:absolute;top:-22px;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap;background:var(--bg);padding:0 4px}
+.tag.pass{color:var(--red)}
+.leg{position:relative;height:22px;margin-left:calc(min(9em,40%) + 10px);margin-right:calc(3.2em + 10px)}
+.hl{background:linear-gradient(transparent 55%,var(--hi) 55%);padding:0 2px;color:var(--ink)}
+.empty{padding:30px 0;color:var(--soft);font-size:18px}
+footer{border-top:2px solid var(--line);color:var(--soft);font-size:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Calculadora de notas</h1>
+   <p>Escribe tus materias y tus notas. El promedio, la mejor y la peor materia y lo demás se calculan solos.</p>
+  </div>
+  <div class="opts">
+   <label for="scale">Escala
+    <select id="scale">
+     <option value="10">0 a 10</option>
+     <option value="20">0 a 20</option>
+     <option value="100">0 a 100</option>
+     <option value="7">1 a 7</option>
+     <option value="5">0 a 5</option>
+    </select>
+   </label>
+   <label for="pass">Nota para aprobar
+    <input id="pass" type="number" step="0.1" inputmode="decimal" style="width:8em">
+   </label>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <section class="sheet" aria-labelledby="h-notas">
+   <h2 id="h-notas">Mis materias</h2>
+   <div class="row head"><span>Materia</span><span>Nota</span><span>Créditos</span><span></span></div>
+   <div id="list"></div>
+   <div class="tools">
+    <button class="main" id="add">+ Agregar materia</button>
+    <button id="undo" disabled>Deshacer</button>
+    <button id="sample">Cargar ejemplo</button>
+    <button id="clear">Borrar todo</button>
+   </div>
+   <p class="note" id="hint">Los créditos son opcionales: si los pones, también se calcula el promedio ponderado. Tus notas se guardan en este navegador.</p>
+  </section>
+
+  <section aria-labelledby="h-res">
+   <h2 id="h-res">Resultados</h2>
+   <div id="out"></div>
+   <div class="tools"><button id="copy">Copiar resumen</button></div>
+  </section>
+ </div>
+</main>
+
+<footer class="band"><div class="wrap">Las notas de ejemplo son inventadas. Tus notas se quedan en tu navegador: no se envían a ningún servidor. La desviación estándar mide qué tan parejas son tus notas.</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const KEY='calc-notas-v1';
+const SAMPLE=[['Matemáticas',8.5,6],['Lengua y literatura',7.2,5],['Historia',9.1,4],['Física',5.4,5],['Química',6.8,5],['Inglés',9.6,3],['Biología',7.9,4],['Educación física',10,2]];
+const PASS={10:6,20:11,100:60,7:4,5:3};
+const MIN={7:1};
+let st={scale:'10',pass:6,rows:[]},hist=[],uid=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(n)?(Math.round(n*100)/100).toLocaleString('es',{maximumFractionDigits:2}):'—';
+const mk=(name='',grade='',cred='')=>({id:++uid,name,grade:String(grade),cred:String(cred)});
+
+function load(){
+ try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.rows)){st=s;st.rows.forEach(r=>{r.id=++uid});return}}catch(e){}
+ st.rows=SAMPLE.map(r=>mk(...r));
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function snap(){hist.push(JSON.stringify(st));if(hist.length>50)hist.shift();$('undo').disabled=false}
+const num=s=>{const v=parseFloat(String(s).replace(',','.'));return Number.isFinite(v)?v:NaN};
+const max=()=>+st.scale, min=()=>MIN[st.scale]||0;
+
+function renderList(){
+ $('list').innerHTML=st.rows.map(r=>{
+  const g=num(r.grade),bad=r.grade!==''&&(isNaN(g)||g<min()||g>max());
+  return `<div class="row" data-id="${r.id}">
+   <input aria-label="Materia" id="n${r.id}" data-k="name" value="${esc(r.name)}" placeholder="Nombre de la materia">
+   <input aria-label="Nota" id="g${r.id}" data-k="grade" class="g${bad?' bad':''}" value="${esc(r.grade)}" inputmode="decimal" placeholder="${min()}–${max()}">
+   <input aria-label="Créditos" id="c${r.id}" data-k="cred" value="${esc(r.cred)}" inputmode="decimal" placeholder="—">
+   <button class="x" aria-label="Quitar materia" data-del="${r.id}">×</button></div>`}).join('')||'<p class="empty">Aún no hay materias. Agrega la primera.</p>';
+}
+
+function stats(){
+ const v=st.rows.map(r=>({name:r.name.trim()||'Sin nombre',g:num(r.grade),c:num(r.cred)})).filter(r=>Number.isFinite(r.g)&&r.g>=min()&&r.g<=max());
+ if(!v.length)return null;
+ const gs=v.map(r=>r.g).sort((a,b)=>a-b),n=gs.length,sum=gs.reduce((a,b)=>a+b,0),mean=sum/n;
+ const med=n%2?gs[(n-1)/2]:(gs[n/2-1]+gs[n/2])/2;
+ const sd=Math.sqrt(gs.reduce((a,g)=>a+(g-mean)**2,0)/n);
+ const cnt={};gs.forEach(g=>cnt[g]=(cnt[g]||0)+1);const top=Math.max(...Object.values(cnt));
+ const mode=top>1?Object.keys(cnt).filter(k=>cnt[k]===top).map(Number):[];
+ const w=v.filter(r=>Number.isFinite(r.c)&&r.c>0);
+ const wavg=w.length===v.length?w.reduce((a,r)=>a+r.g*r.c,0)/w.reduce((a,r)=>a+r.c,0):NaN;
+ const hi=gs[n-1],lo=gs[0];
+ const best=v.filter(r=>r.g===hi).map(r=>r.name),worst=v.filter(r=>r.g===lo).map(r=>r.name);
+ const pass=v.filter(r=>r.g>=st.pass).length;
+ return {v,n,sum,mean,med,sd,mode,wavg,hi,lo,best,worst,pass,range:hi-lo,totc:w.reduce((a,r)=>a+r.c,0),wn:w.length};
+}
+
+function renderOut(){
+ const s=stats(),o=$('out');
+ if(!s){o.innerHTML='<p class="empty">Escribe al menos una nota válida para ver tus resultados.</p>';return}
+ const passed=s.mean>=st.pass;
+ const lst=a=>a.map(esc).join(', ');
+ const chips=[
+  ['Desviación estándar',fmt(s.sd)],['Materias',s.n],
+  ['Promedio ponderado',Number.isFinite(s.wavg)?fmt(s.wavg):(s.wn?'Faltan créditos':'Sin créditos')],
+  ['Te falta para aprobar',passed?'Nada':fmt(st.pass-s.mean)+' pts']
+ ];
+ const sorted=[...s.v].sort((a,b)=>b.g-a.g),lo0=min(),span=max()-lo0,pct=x=>((x-lo0)/span*100);
+ o.innerHTML=`
+ <div class="big">
+  <div class="fig${passed?'':' red'}"><b>${fmt(s.mean)}</b><span>Promedio simple · <em>${passed?'aprobado':'por debajo de '+fmt(st.pass)}</em></span></div>
+  <div class="fig"><b>${fmt(s.hi)}</b><span>Mejor: <em>${lst(s.best)}</em></span></div>
+  <div class="fig red"><b>${fmt(s.lo)}</b><span>Peor: <em>${lst(s.worst)}</em></span></div>
+  <div class="fig${s.pass<s.n?' red':''}"><b>${s.pass}/${s.n}</b><span>Materias aprobadas</span></div>
+ </div>
+ <dl class="chips">${chips.map(([k,x])=>`<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl>
+ <h2 style="font-size:28px">Tus materias, de mejor a peor</h2>
+ <div class="bars">
+  <div class="bar" aria-hidden="true" style="height:22px"><span></span><div style="position:relative;height:100%"><span class="tag" style="left:${pct(s.mean)}%;top:0">promedio ${fmt(s.mean)}</span></div><span></span></div>
+  ${sorted.map(r=>`<div class="bar${r.g<st.pass?' fail':''}"><span class="n" title="${esc(r.name)}">${esc(r.name)}</span><div class="t"><div class="f" style="width:${Math.max(pct(r.g),1)}%"></div>${''}</div><span class="v">${fmt(r.g)}</span></div>`).join('')}
+ </div>
+ <p class="note">Línea negra: tu promedio. Línea roja: nota para aprobar (${fmt(st.pass)}). En rojo, las materias por debajo de ella.</p>`;
+ // markers inside each track
+ o.querySelectorAll('.t').forEach(t=>{t.insertAdjacentHTML('beforeend',`<i class="mk" style="left:${pct(s.mean)}%"></i><i class="mk pass" style="left:${pct(st.pass)}%"></i>`)});
+}
+
+function render(full=true){if(full)renderList();renderOut();save()}
+
+function syncOpts(){$('scale').value=st.scale;$('pass').value=st.pass;$('pass').min=min();$('pass').max=max()}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+$('list').addEventListener('focusin',e=>{if(e.target.dataset.k)e.target.dataset.was=e.target.value});
+$('list').addEventListener('input',e=>{
+ const k=e.target.dataset.k;if(!k)return;
+ const id=+e.target.closest('.row').dataset.id,r=st.rows.find(x=>x.id===id);
+ if(e.target.dataset.was!==undefined&&!e.target.dataset.snapped){snap();e.target.dataset.snapped=1}
+ r[k]=e.target.value;
+ if(k==='grade'){const g=num(r.grade);e.target.classList.toggle('bad',r.grade!==''&&(isNaN(g)||g<min()||g>max()))}
+ render(false);
+});
+$('list').addEventListener('focusout',e=>{delete e.target.dataset.snapped;delete e.target.dataset.was});
+$('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.k){e.preventDefault();const row=e.target.closest('.row');if(!row.nextElementSibling){$('add').click()}else row.nextElementSibling.querySelector('input').focus()}});
+$('list').addEventListener('click',e=>{const d=e.target.dataset.del;if(!d)return;snap();st.rows=st.rows.filter(r=>r.id!==+d);render();toast('Materia quitada · puedes deshacer')});
+$('add').addEventListener('click',()=>{snap();const r=mk();st.rows.push(r);render();$('n'+r.id).focus()});
+$('undo').addEventListener('click',()=>{const h=hist.pop();if(!h)return;st=JSON.parse(h);st.rows.forEach(r=>{if(r.id>uid)uid=r.id});syncOpts();render();$('undo').disabled=!hist.length});
+$('sample').addEventListener('click',()=>{snap();st.scale='10';st.pass=6;st.rows=SAMPLE.map(r=>mk(...r));syncOpts();render()});
+$('clear').addEventListener('click',()=>{snap();st.rows=[mk()];render();toast('Todo borrado · puedes deshacer')});
+$('scale').addEventListener('change',e=>{snap();const old=max(),oldMin=min();st.scale=e.target.value;
+ st.rows.forEach(r=>{const g=num(r.grade);if(Number.isFinite(g))r.grade=String(Math.round((min()+(g-oldMin)/(old-oldMin)*(max()-min()))*10)/10)});
+ st.pass=PASS[st.scale];syncOpts();render();toast('Notas convertidas a la nueva escala')});
+$('pass').addEventListener('input',e=>{const v=num(e.target.value);if(Number.isFinite(v)){st.pass=v;render(false)}});
+$('copy').addEventListener('click',()=>{
+ const s=stats();if(!s)return;
+ const t=[`Promedio: ${fmt(s.mean)}`,Number.isFinite(s.wavg)?`Promedio ponderado: ${fmt(s.wavg)}`:'',`Mejor materia: ${s.best.join(', ')} (${fmt(s.hi)})`,`Peor materia: ${s.worst.join(', ')} (${fmt(s.lo)})`,`Desviación estándar: ${fmt(s.sd)}`,`Aprobadas: ${s.pass} de ${s.n}`,'',...[...s.v].sort((a,b)=>b.g-a.g).map(r=>`${r.name}: ${fmt(r.g)}`)].filter((x,i,a)=>x!==''||i>0&&a[i-1]!=='').join('\n');
+ navigator.clipboard.writeText(t).then(()=>toast('Resumen copiado'),()=>toast('No se pudo copiar'));
+});
+
+load();syncOpts();render();
+}
+</script>
+</body>
+</html>
